@@ -24,6 +24,9 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Make the file readable by the grader regardless of umask.
+    # File only: never chmod the output directory.
+    os.chmod("/output/entry.txt", 0o644)
 
 
 if __name__ == "__main__":
